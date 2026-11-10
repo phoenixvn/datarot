@@ -1,0 +1,51 @@
+import { defineStrings, makeT } from './index';
+
+/** Strings shared across screens (navigation, generic actions). */
+export const COMMON = defineStrings({
+  vi: {
+    appName: 'DATAROT',
+    tagline: 'Tarot · Tử vi · Bản đồ sao',
+    navHome: 'Trang chủ',
+    navTarot: 'Tarot',
+    navHoroscope: 'Tử vi',
+    navNatal: 'Bản đồ sao',
+    navSky: 'Bầu trời',
+    navFortune: 'Xin xăm',
+    navLibrary: 'Thư viện bài',
+    navJournal: 'Nhật ký',
+    navSettings: 'Cài đặt',
+    back: 'Quay lại',
+    close: 'Đóng',
+    save: 'Lưu',
+    share: 'Chia sẻ',
+    cancel: 'Hủy',
+    done: 'Xong',
+    loading: 'Đang tải…',
+    upright: 'Xuôi',
+    reversed: 'Ngược',
+  },
+  en: {
+    appName: 'DATAROT',
+    tagline: 'Tarot · Horoscope · Natal chart',
+    navHome: 'Home',
+    navTarot: 'Tarot',
+    navHoroscope: 'Horoscope',
+    navNatal: 'Natal chart',
+    navSky: 'Sky',
+    navFortune: 'Fortune',
+    navLibrary: 'Card library',
+    navJournal: 'Journal',
+    navSettings: 'Settings',
+    back: 'Back',
+    close: 'Close',
+    save: 'Save',
+    share: 'Share',
+    cancel: 'Cancel',
+    done: 'Done',
+    loading: 'Loading…',
+    upright: 'Upright',
+    reversed: 'Reversed',
+  },
+});
+
+export const tc = makeT(COMMON);

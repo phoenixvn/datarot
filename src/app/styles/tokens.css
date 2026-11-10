@@ -1,0 +1,58 @@
+/* Design tokens. Dark, celestial, gold hairlines. Mobile-first. */
+:root {
+  --night-0: #02030b;
+  --night-1: #070a22;
+  --night-2: #0e1238;
+  --night-3: #1a1650;
+  --plum: #2b1150;
+
+  --gold: #d8b05a;
+  --gold-hi: #f7e3a8;
+  --gold-lo: #8a6628;
+  --ivory: #f1e8d2;
+
+  --text: #ece6d6;
+  --text-dim: #a9a6bd;
+  --text-faint: #6e6c88;
+
+  --fire: #ff7a45;
+  --water: #49c2dc;
+  --air: #b6c4ff;
+  --earth: #7cc47a;
+  --rose: #ec6f92;
+  --danger: #ff6a6a;
+  --ok: #7dffb0;
+
+  --glass: rgba(10, 12, 40, 0.62);
+  --glass-strong: rgba(8, 9, 30, 0.86);
+  --hairline: rgba(216, 176, 90, 0.28);
+  --hairline-soft: rgba(216, 176, 90, 0.14);
+  --blur: 18px;
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-caps: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --topbar-h: 56px;
+  --nav-h: 64px;
+  --panel-w: 420px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
