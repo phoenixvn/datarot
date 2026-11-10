@@ -1,12 +1,18 @@
-/** Minor Arcana emblems (pips and courts). PLACEHOLDER implementation — replaced by the art pass. */
+/** Minor Arcana emblem dispatch: pips and courts are painted in their own modules. */
+import { COURTS } from './courts';
 import { FONT, PAL, label, type EmblemPainter } from './kit';
+import { PIPS_SP } from './pips-sp';
+import { PIPS_WC } from './pips-wc';
+import { drawSuitSymbol } from './suits';
 
-export const paintMinorEmblem: EmblemPainter = (g, { card, accent }) => {
-  g.strokeStyle = accent;
-  g.lineWidth = 0.8;
-  g.beginPath();
-  g.arc(0, 0, 30, 0, Math.PI * 2);
-  g.stroke();
-  label(g, card.numeral, 0, -4, `600 26px ${FONT.caps}`, PAL.gold);
-  label(g, card.suit ?? '', 0, 16, `500 8px ${FONT.body}`, accent);
+const MINORS: Record<string, EmblemPainter> = { ...PIPS_WC, ...PIPS_SP, ...COURTS };
+
+/** Neutral fallback: one large suit symbol with the rank numeral (used only if a painter is missing). */
+const fallback: EmblemPainter = (g, { card, accent }) => {
+  if (card.suit) drawSuitSymbol(g, card.suit, 0, -8, 70, { accent });
+  label(g, card.numeral, 0, 52, `600 14px ${FONT.caps}`, PAL.gold);
+};
+
+export const paintMinorEmblem: EmblemPainter = (g, opts) => {
+  (MINORS[opts.card.id] ?? fallback)(g, opts);
 };
