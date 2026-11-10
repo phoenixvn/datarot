@@ -181,8 +181,11 @@ export interface EngineContext {
   onFrame(cb: (frame: FrameInfo) => void): Unsub;
   /** Replace the camera controller (null restores the rig). */
   setCameraDriver(driver: CameraDriver | null): void;
-  /** Scene background: null = deep space (default), a texture = e.g. live camera feed. */
-  setBackground(texture: THREE.Texture | null): void;
+  /**
+   * Scene background: null = deep space (default); a texture = e.g. a live camera feed;
+   * 'transparent' = draw nothing behind the scene (required while a WebXR AR session shows the real world).
+   */
+  setBackground(background: THREE.Texture | 'transparent' | null): void;
   /** Bloom strength multiplier (1 = default). Stages may tone it down for busy scenes. */
   setBloom(strength: number): void;
   /** Feed a synthetic pointer event into the active stage (used by XR select events). */

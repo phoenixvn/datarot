@@ -259,8 +259,14 @@ export class Engine implements EngineContext {
     this.driver = driver;
   }
 
-  setBackground(texture: THREE.Texture | null): void {
-    this.scene.background = texture ?? this.spaceColor;
+  setBackground(background: THREE.Texture | 'transparent' | null): void {
+    if (background === 'transparent') {
+      this.scene.background = null;
+      this.renderer.setClearColor(0x000000, 0);
+    } else {
+      this.scene.background = background ?? this.spaceColor;
+      this.renderer.setClearColor(CLEAR_COLOR, 1);
+    }
   }
 
   setBloom(strength: number): void {
