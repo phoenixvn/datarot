@@ -20,8 +20,6 @@ export const SECTIONS: readonly SectionDef[] = [
   { segment: 'sky', stage: 'sky', load: () => import('./screens/SkyScreen') },
   { segment: 'fortune', stage: 'fortune', load: () => import('./screens/FortuneScreen') },
   { segment: 'library', stage: 'home', load: () => import('./screens/LibraryScreen') },
-  { segment: 'journal', stage: 'home', load: () => import('./screens/JournalScreen') },
-  { segment: 'settings', stage: 'home', load: () => import('./screens/SettingsScreen') },
 ];
 
 export function sectionFor(segment: string | undefined): SectionDef {

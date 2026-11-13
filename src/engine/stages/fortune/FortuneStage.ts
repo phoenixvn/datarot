@@ -199,8 +199,8 @@ export default class FortuneStage implements Stage {
   }
 
   private frame(duration: number): void {
-    const dist = this.ctx.rig.fitDistance(0.17, 40);
-    const target = new THREE.Vector3(0, 0.1, 0);
+    const dist = this.ctx.rig.fitDistance(0.26, 40);
+    const target = new THREE.Vector3(0, 0.09, 0);
     void this.ctx.rig.flyTo({ position: target.clone().add(new THREE.Vector3(0, 0.42, 0.9).normalize().multiplyScalar(dist)), target, fov: 40 }, { duration });
   }
 
