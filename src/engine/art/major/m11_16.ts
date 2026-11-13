@@ -310,11 +310,6 @@ const justice: EmblemPainter = (g, { rng, accent }) => {
   const px = 19.5;
   const pan = 13;
   const gold = goldGradient(g, by - 4, pan + 6);
-  setStroke(g, PAL.night0, 3);
-  g.beginPath();
-  g.moveTo(-6, by);
-  g.lineTo(6, by);
-  g.stroke();
   setStroke(g, gold, 1.5);
   g.beginPath();
   g.moveTo(-px, by + 3);
