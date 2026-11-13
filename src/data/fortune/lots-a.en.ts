@@ -383,7 +383,7 @@ const lots: FortuneLot[] = [
     love: 'Love is calm and sometimes a little quiet, and a simple date will freshen it.',
     family: 'Home is peaceful, so treasure these ordinary days when nothing happens.',
     health: 'You are well enough, and regular meals and sleep are all you need to feel comfortable.',
-    advice: 'Be at peace with today’s enough, and save the great dream for a day of rising wind.',
+    advice: "Be at peace with today's enough, and save the great dream for a day of rising wind.",
   },
   {
     number: 21,
@@ -396,10 +396,10 @@ const lots: FortuneLot[] = [
       'Blessing comes slowly, and comes in peace.',
     ],
     meaning:
-      'The chrysanthemum does not bloom with the spring, yet it holds its colour deep into autumn. Your good fortune may arrive later than other people’s, but when it comes it will be lasting and calm.',
+      "The chrysanthemum does not bloom with the spring, yet it holds its colour deep into autumn. Your good fortune may arrive later than other people's, but when it comes it will be lasting and calm.",
     career: 'Recognition comes a little late but is well deserved, so stay with the path you chose.',
     wealth: 'Good fortune is slow but sure, so do not fret when others seem to be ahead.',
-    love: 'Love that arrives late is often love that is ripe, so trust your own heart’s timing.',
+    love: "Love that arrives late is often love that is ripe, so trust your own heart's timing.",
     family: 'Family ties deepen with the years, and a caring gesture now will be remembered for long.',
     health: 'Slow down, since a warm cup of tea in the afternoon is also a way of caring for yourself.',
     advice: 'Do not grieve over blooming late, because every flower has a season of its own.',

@@ -6,8 +6,8 @@ live star map with AR, and fortune (xin xăm, crystal ball). Vietnamese first (`
 ## Stack
 
 - Vite 8 + TypeScript 7 (strict) + Preact 11 with `@preact/signals`. No other UI/animation/state libraries.
-- three.js r187 **classic `WebGLRenderer`** for the whole scene (works in WebXR); a raw **WebGPU** compute layer for
-  particles with a WebGL fallback. `astronomy-engine` for all ephemeris maths.
+- three.js r187 **classic `WebGLRenderer`** for the whole scene (works in WebXR), custom GLSL shaders for cards and sky.
+  `astronomy-engine` for all ephemeris maths.
 - No backend, no API keys, no network calls at runtime. Everything is computed or drawn on the device.
 
 ## Commands

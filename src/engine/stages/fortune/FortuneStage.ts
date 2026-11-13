@@ -124,7 +124,7 @@ export default class FortuneStage implements Stage {
   /** Add shake energy (0..1 per call). */
   shake(impulse = 0.3): void {
     if (this.out || !this.armed) return;
-    this.energy = Math.min(1, this.energy + impulse * 0.16);
+    this.energy = Math.min(1, this.energy + impulse * 0.24);
     this.tiltVel += 5 + impulse * 6;
     const now = performance.now();
     if (now - this.lastRattle > 110) {
@@ -228,7 +228,7 @@ export default class FortuneStage implements Stage {
     const lean = Math.min(0.6, this.energy * 0.5 + (this.out ? 0 : 0));
     this.cup.rotation.x = damp(this.cup.rotation.x, lean * 0.9 + this.tilt * 0.03, 10, f.dt);
     this.cup.rotation.z = Math.sin(f.time * 31) * 0.02 * Math.min(1, Math.abs(this.tiltVel) * 0.05);
-    if (!this.out) this.energy = Math.max(0, this.energy - 0.05 * f.dt);
+    if (!this.out) this.energy = Math.max(0, this.energy - 0.03 * f.dt);
 
     const jitter = Math.min(1, Math.abs(this.tiltVel) * 0.04);
     for (let i = 0; i < STICKS; i++) {

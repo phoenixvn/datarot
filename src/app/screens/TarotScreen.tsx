@@ -13,7 +13,7 @@ import { dailyDraw, newReadingId, shuffleDeck, type ShuffledDeck } from '@/featu
 import { positionReading, summarize, type Facet } from '@/features/reading/synthesis';
 import { Glyph } from '../components/Glyph';
 import { link, navigate, route } from '../router';
-import { CardArt, Icon, L, Panel, sheetOpen, toast } from '../ui';
+import { Icon, L, Panel, chromeHidden, sheetOpen, toast } from '../ui';
 
 type Phase = 'ask' | 'pick' | 'reveal';
 const phase = signal<Phase>('ask');
@@ -129,10 +129,28 @@ function Session({ spread }: { spread: SpreadDef }) {
     if (n > 1) setTimeout(() => (showSummary.value = true), 1200);
   };
 
+  const xr = getEngine().xr;
+  const inAR = xr.mode.value === 'webxr';
+  useEffect(() => {
+    chromeHidden.value = inAR;
+  }, [inAR]);
+  const toggleAR = async () => {
+    if (inAR) return void xr.stop();
+    try {
+      await xr.startAR({ content: (await stageP()).root, footprint: 0.9, domOverlay: document.getElementById('app') ?? undefined });
+      toast(L('Hướng máy xuống mặt bàn, chạm để đặt bàn bài', 'Point at a table and tap to place the cards'));
+    } catch {
+      toast(L('Không mở được AR trên thiết bị này', 'AR could not start on this device'));
+    }
+  };
   const header = (
     <div class="spread">
       <a class="pill" href={link('/tarot')} aria-label={L('Quay lại', 'Back')}><Icon name="back" size={16} /></a>
       <div class="eyebrow" style="flex:1">{spread.name[loc]}</div>
+      {xr.support.value.immersiveAr && (
+        <button class={`pill ${inAR ? 'on' : ''}`} onClick={toggleAR}><Icon name="ar" size={16} /> {inAR ? L('Thoát', 'Exit') : 'AR'}</button>
+      )}
+      {inAR && xr.placed.value && <button class="pill" onClick={() => xr.replace()}>{L('Đặt lại', 'Re-place')}</button>}
     </div>
   );
 
