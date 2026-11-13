@@ -118,8 +118,8 @@ const SWORDS: PipSpec[] = [
   },
   // 3 — the heart pierced by three swords, under rain.
   {
-    size: 92,
-    at: [[0, -4, 180], [0, -4, 153], [0, -4, 207]],
+    size: 88,
+    at: [[0, -6, 180], [0, -6, 152], [0, -6, 208]],
     under: (g, { rng, accent }) => {
       setStroke(g, accent, 0.35, 0.6);
       g.beginPath();
@@ -132,17 +132,17 @@ const SWORDS: PipSpec[] = [
       g.stroke();
       g.globalAlpha = 1;
       glow(g, 0, -8, 34, accent, 0.2);
-      heartPath(g, 0, -10, 21);
+      heartPath(g, 0, -12, 26);
       mask(g, 0.3, accent);
-      setStroke(g, goldGradient(g, -30, 12), 1.2);
+      setStroke(g, goldGradient(g, -36, 14), 1.3);
       g.stroke();
-      heartPath(g, 0, -9.4, 17.5);
+      heartPath(g, 0, -11.4, 22.5);
       setStroke(g, accent, 0.4, 0.8);
       g.stroke();
       g.globalAlpha = 1;
     },
     over: (g, { accent }) => {
-      dots(g, [[0, 15], [-6.5, 12.5], [6.5, 12.5]], 1, accent);
+      dots(g, [[-4, 19], [4, 19], [-9, 14], [9, 14]], 1, accent);
     },
   },
   // 4 — three swords hung at rest, the fourth laid along the tomb.
@@ -387,7 +387,7 @@ const PENTACLES: PipSpec[] = [
   },
   // 2 — two coins juggled inside the endless loop, the sea rolling behind.
   {
-    size: 36,
+    size: 32,
     at: [[0, -27], [0, 27]],
     under: (g, { accent }) => {
       setStroke(g, accent, 0.45, 0.7);

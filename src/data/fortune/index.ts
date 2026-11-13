@@ -1,19 +1,17 @@
-/** Accessors for fortune content: the 64 xin xăm lots and the crystal-ball answers. */
+/** Accessors for fortune content: the 32 xin xăm lots and the crystal-ball answers. */
 import type { L10n, Locale } from '@/core/types';
 import lotsAEn from './lots-a.en';
 import lotsAVi from './lots-a.vi';
-import lotsBEn from './lots-b.en';
-import lotsBVi from './lots-b.vi';
 import { ORACLE } from './oracle';
 import type { FortuneLot, LotGrade, OracleAnswer } from './types';
 
 export type * from './types';
 
-export const LOT_COUNT = 64;
+export const LOT_COUNT = 32;
 
 const LOTS: Record<Locale, FortuneLot[]> = {
-  vi: [...lotsAVi, ...lotsBVi],
-  en: [...lotsAEn, ...lotsBEn],
+  vi: lotsAVi,
+  en: lotsAEn,
 };
 
 export const GRADE_NAME: Record<LotGrade, L10n> = {
@@ -24,7 +22,7 @@ export const GRADE_NAME: Record<LotGrade, L10n> = {
   caution: { vi: 'Hạ Hạ', en: 'Tread Carefully' },
 };
 
-/** Lot by number (1..64); null if not authored yet. */
+/** Lot by number (1..32); null if not authored yet. */
 export function getLot(number: number, locale: Locale): FortuneLot | null {
   return LOTS[locale].find((l) => l.number === number) ?? LOTS.vi.find((l) => l.number === number) ?? null;
 }

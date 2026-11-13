@@ -7,8 +7,6 @@ import type { Locale } from '@/core/types';
 import { getLot, oracleAnswers } from '@/data/fortune';
 import lotsAEn from '@/data/fortune/lots-a.en';
 import lotsAVi from '@/data/fortune/lots-a.vi';
-import lotsBEn from '@/data/fortune/lots-b.en';
-import lotsBVi from '@/data/fortune/lots-b.vi';
 import type { FortuneLot } from '@/data/fortune/types';
 import { expectText, expectVietnamese } from './helpers';
 
@@ -59,7 +57,6 @@ function checkHalf(name: string, from: number, to: number, files: Record<Locale,
 }
 
 checkHalf('lots 1-32', 1, 32, { vi: lotsAVi, en: lotsAEn });
-checkHalf('lots 33-64', 33, 64, { vi: lotsBVi, en: lotsBEn });
 
 describe('fortune content: oracle', () => {
   for (const locale of ['vi', 'en'] as Locale[]) {
@@ -77,6 +74,6 @@ describe('fortune content: oracle', () => {
     });
   }
   it('all lots resolve', () => {
-    for (let n = 1; n <= 64; n++) expect(getLot(n, 'vi'), `lot ${n}`).not.toBeNull();
+    for (let n = 1; n <= 32; n++) expect(getLot(n, 'vi'), `lot ${n}`).not.toBeNull();
   });
 });

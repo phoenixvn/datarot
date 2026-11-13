@@ -75,7 +75,7 @@ export function createSky(ctx: EngineContext): SkyApi {
   const uIntensity = { value: 0.7 };
   const uTime = { value: 0 };
   const uWarp = { value: 0 };
-  const layers: SkyLayers = { lines: 'zodiac', labels: false, planets: true, milkyWay: true, ecliptic: false, horizon: false };
+  const layers: SkyLayers = { lines: 'zodiac', labels: false, planets: true, milkyWay: true, ecliptic: false, horizon: false, backdrop: true };
   let mode: 'ambient' | 'observer' = 'ambient';
   let lat = 21.0285;
   let lon = 105.8542;
@@ -433,6 +433,7 @@ export function createSky(ctx: EngineContext): SkyApi {
       planets.visible = layers.planets;
       backdropMat.uniforms.uMilky.value = layers.milkyWay ? 1 : 0;
       ecliptic.visible = layers.ecliptic;
+      backdrop.visible = layers.backdrop;
       const horizon = layers.horizon && mode === 'observer';
       ground.visible = horizon;
       groundMat.uniforms.uAmt.value = horizon ? 1 : 0;

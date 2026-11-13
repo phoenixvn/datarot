@@ -151,7 +151,7 @@ function horseHead(g: Art, accent: string): void {
 /** Speed lines in the suit's element: licking flames, rolling waves, straight gusts, kicked-up earth. */
 function speedLines(g: Art, suit: Suit, accent: string): void {
   const lines: ReadonlyArray<readonly [number, number, number]> = [
-    [-46, -18, -46], [-46, -26, -37], [-44, -12, -28], [-46, -30, -19], [-46, -34, 26], [-44, -32, 36], [-46, -34, 46],
+    [-46, -22, -44], [-46, -28, -35], [-44, -24, -26], [-46, -30, -17], [-46, -30, -8], [-46, -33, 28], [-44, -31, 38], [-46, -33, 48],
   ];
   setStroke(g, accent, 0.6, 0.9);
   for (const [i, [x0, x1, y]] of lines.entries()) {
@@ -190,28 +190,26 @@ function speedLines(g: Art, suit: Suit, accent: string): void {
 const knight: RankPainter = (g, suit, accent) => {
   speedLines(g, suit, accent);
 
-  // The symbol, couched like a lance behind the horse's neck.
+  // The symbol, carried upright like a lance: it rises from behind the crest, clear of the ears.
+  const tilt = rad(15);
+  const foot: Pt = [-27, 38];
+  const reach = isTall(suit) ? 98 : 68;
+  const head: Pt = [foot[0] + Math.sin(tilt) * reach, foot[1] - Math.cos(tilt) * reach];
+  glow(g, head[0], head[1] + 8, 24, accent, 0.22);
   if (isTall(suit)) {
-    glow(g, 26, -44, 22, accent, 0.2);
-    drawSuitSymbol(g, suit, 2, -2, 110, { accent, rotation: rad(27) });
+    drawSuitSymbol(g, suit, (foot[0] + head[0]) / 2, (foot[1] + head[1]) / 2, reach, { accent, rotation: tilt });
   } else {
-    const size = fit(suit, 26, 40);
-    const top: Pt = [22, -42];
-    glow(g, top[0], top[1], 24, accent, 0.22);
-    setStroke(g, goldGradient(g, -30, 40), 1.3);
+    const size = fit(suit, 24, 36);
+    setStroke(g, goldGradient(g, head[1], foot[1]), 1.3);
     g.beginPath();
-    g.moveTo(-16, 40);
-    g.lineTo(top[0] - 4.6, top[1] + size / 2 - 1);
+    g.moveTo(foot[0], foot[1]);
+    g.lineTo(head[0], head[1]);
     g.stroke();
-    g.save();
-    g.translate(top[0], top[1]);
-    g.rotate(rad(27));
-    drawSuitSymbol(g, suit, 0, 0, size, { accent });
-    g.restore();
+    drawSuitSymbol(g, suit, head[0] + 2, head[1] - size / 2 + 1, size, { accent, rotation: tilt * 0.5 });
   }
 
   g.save();
-  g.translate(-4, 24);
+  g.translate(-1, 24);
   g.scale(1.12, 1.12);
   horseHead(g, accent);
   g.restore();
@@ -219,10 +217,10 @@ const knight: RankPainter = (g, suit, accent) => {
   // Plinth — the head stands like a chess piece.
   setStroke(g, goldGradient(g, 56, 64), 0.9);
   g.beginPath();
-  g.moveTo(-29, 58.5);
-  g.lineTo(16, 58.5);
-  g.moveTo(-34, 62.5);
-  g.lineTo(21, 62.5);
+  g.moveTo(-26, 58.5);
+  g.lineTo(19, 58.5);
+  g.moveTo(-31, 62.5);
+  g.lineTo(24, 62.5);
   g.stroke();
 };
 
@@ -284,7 +282,10 @@ const queen: RankPainter = (g, suit, accent) => {
   enthrone(g, suit, accent, isTall(suit) ? -26 : -14, 54, 38);
 
   // Rounded crown: three arched hoops on a band, a pearl on each, an orb at the top.
-  const cy = apex - 6;
+  const cy = 0;
+  g.save();
+  g.translate(0, apex - 7);
+  g.scale(1.35, 1.35);
   setStroke(g, gold, 0.9);
   for (const [x, r] of [[-7.5, 4.2], [7.5, 4.2], [0, 5.6]] as const) {
     g.beginPath();
@@ -306,6 +307,7 @@ const queen: RankPainter = (g, suit, accent) => {
   circle(g, 0, cy - 8.4, 2.5);
   g.fill();
   dots(g, [[0, cy - 8.4]], 1, accent);
+  g.restore();
 };
 
 function mirrorXPath(g: Art, seg: readonly [Pt, Pt]): void {
@@ -369,14 +371,17 @@ const king: RankPainter = (g, suit, accent) => {
   enthrone(g, suit, accent, top + 8, 54, 40);
 
   // Tall crown: five spikes, the middle one highest, a gem on every point.
-  const cy = top - 12;
+  const cy = 0;
+  g.save();
+  g.translate(0, top - 12);
+  g.scale(1.25, 1.25);
   const pts: Pt[] = [[-13, cy]];
   const tips: Pt[] = [];
   for (let i = 0; i < 5; i++) {
-    const x = -13 + i * 6.5;
-    const lift = 20 - Math.abs(i - 2) * 4.5;
-    tips.push([x + 3.25, cy - lift]);
-    pts.push([x + 3.25, cy - lift], [x + 6.5, cy - (i < 4 ? 4 : 0)]);
+    const x = -13 + i * 5.2;
+    const lift = 19 - Math.abs(i - 2) * 4.5;
+    tips.push([x + 2.6, cy - lift]);
+    pts.push([x + 2.6, cy - lift], [x + 5.2, cy - (i < 4 ? 4 : 0)]);
   }
   glow(g, 0, cy - 10, 22, accent, 0.2);
   g.beginPath();
@@ -394,6 +399,7 @@ const king: RankPainter = (g, suit, accent) => {
   dots(g, tips, 1.3, PAL.goldHi);
   dots(g, [tips[2]!], 1.7, PAL.white);
   dots(g, [[-7, cy + 2], [0, cy + 2], [7, cy + 2]], 0.9, accent);
+  g.restore();
 };
 
 // ───────────────────────────── table ─────────────────────────────

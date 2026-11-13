@@ -217,6 +217,8 @@ export interface SkyLayers {
   ecliptic: boolean;
   /** Horizon ring, ground fade and N/E/S/W marks (observer mode only) */
   horizon: boolean;
+  /** The opaque deep-space backdrop; switch off to let a camera feed show through */
+  backdrop: boolean;
 }
 
 export interface SkyPick {

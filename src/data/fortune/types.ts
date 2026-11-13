@@ -4,7 +4,7 @@
 export type LotGrade = 'supreme' | 'great' | 'good' | 'fair' | 'caution';
 
 export interface FortuneLot {
-  /** 1..64 */
+  /** 1..32 */
   number: number;
   grade: LotGrade;
   /** Poetic name of the lot, 2–5 words */
