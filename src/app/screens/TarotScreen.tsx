@@ -62,7 +62,10 @@ function Menu() {
           </a>
         ))}
       </div>
-      <a class="btn ghost full" href={link('/library')}>{L('Thư viện 78 lá bài', 'Browse all 78 cards')}</a>
+      <div class="row">
+        <a class="btn ghost" style="flex:1" href={link('/library')}>{L('Thư viện bài', 'Card library')}</a>
+        <a class="btn ghost" style="flex:1" href={link('/journal')}>{L('Nhật ký', 'Journal')}</a>
+      </div>
     </Panel>
   );
 }
