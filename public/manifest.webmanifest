@@ -1,0 +1,9 @@
+{
+  "name": "DATAROT — Tarot · Tử vi · Bản đồ sao",
+  "short_name": "DATAROT",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#02030b",
+  "theme_color": "#05061a",
+  "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

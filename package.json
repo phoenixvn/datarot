@@ -1,0 +1,42 @@
+{
+  "name": "datarot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DATAROT — tarot, horoscope, natal chart, live star map and fortune in 3D (Three.js / WebGL / WebGPU / AR)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data:sky": "node scripts/build-sky.mjs",
+    "data:cities": "node scripts/build-cities.mjs",
+    "shot": "node scripts/shot.mjs",
+    "dev:ensure": "node scripts/dev-ensure.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@preact/signals": "^2.11.4",
+    "astronomy-engine": "^2.1.19",
+    "preact": "^11.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@iwer/sem": "^2.8.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "@webgpu/types": "^0.1.74",
+    "all-the-cities": "^3.1.0",
+    "d3-celestial": "^0.7.35",
+    "iwer": "^2.8.0",
+    "typescript": "^7.0.2",
+    "tz-lookup": "^6.1.25",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  }
+}
